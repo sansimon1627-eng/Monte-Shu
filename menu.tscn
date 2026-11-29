@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c8cav6gv0owa"]
+
+[ext_resource type="Texture2D" uid="uid://dpqdvydte1mjn" path="res://fondos salas/Escena 0-Menu inicio.png" id="1_lti8b"]
+[ext_resource type="Script" uid="uid://cw6eh3nq0ax5q" path="res://menu.gd" id="1_ouk20"]
+
+[node name="Menu" type="Control" unique_id=1910678859]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_ouk20")
+
+[node name="Fondo" type="TextureRect" parent="." unique_id=50548929]
+texture_filter = 1
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 650.0
+texture = ExtResource("1_lti8b")
+expand_mode = 1
+stretch_mode = 6

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b7edb5gvueecl"]
+
+[ext_resource type="Texture2D" uid="uid://bigymckrfxgwh" path="res://suelos/Plataforma movil.png" id="1_2ohk7"]
+[ext_resource type="Script" uid="uid://c4kg8o7e37yv8" path="res://plataforma_movil.gd" id="1_rbb1a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_58bf2"]
+size = Vector2(140, 33)
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" unique_id=1432366293]
+script = ExtResource("1_rbb1a")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=586642097]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_2ohk7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=856283515]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_58bf2")

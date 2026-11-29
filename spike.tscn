@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cp6b3xm5e42tk"]
+
+[ext_resource type="Script" uid="uid://dtkiamchlflje" path="res://spike.gd" id="1_8ryga"]
+[ext_resource type="Texture2D" uid="uid://c7m4swprkpweb" path="res://suelos/Pinchos.png" id="2_7k7bx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hdiod"]
+resource_local_to_scene = true
+size = Vector2(13, 13.000001)
+
+[node name="spike" type="Area2D" unique_id=556785284]
+position = Vector2(-1, 1)
+script = ExtResource("1_8ryga")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=704669657]
+position = Vector2(0, -0.5)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("2_7k7bx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=184318960]
+position = Vector2(-0.15838623, -0.71414185)
+scale = Vector2(2.5, 2.5)
+shape = SubResource("RectangleShape2D_hdiod")

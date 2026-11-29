@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bqynk0j0q0vya"]
+
+[ext_resource type="Script" uid="uid://320p0557hpu" path="res://dash_crystal.gd" id="1_r4dwi"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2x1aa"]
+resource_local_to_scene = true
+radius = 14.142136
+
+[node name="DashCrystal" type="Area2D" unique_id=1148908727]
+script = ExtResource("1_r4dwi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2091233216]
+shape = SubResource("CircleShape2D_2x1aa")

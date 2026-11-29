@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dyltredaoll5g"]
+
+[ext_resource type="Script" uid="uid://koxokyunuxsw" path="res://enemigo.gd" id="1_a5tj2"]
+[ext_resource type="Texture2D" uid="uid://bg2ulkq8mac7i" path="res://suelos/Enemigo chiquito.png" id="2_moxti"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_58bf2"]
+size = Vector2(92, 60)
+
+[node name="Enemigo" type="Area2D" unique_id=1116881916]
+collision_layer = 0
+script = ExtResource("1_a5tj2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=804734586]
+texture_filter = 1
+position = Vector2(58, -47)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_moxti")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=438123372]
+position = Vector2(57, -11.999996)
+scale = Vector2(0.4, 0.4)
+shape = SubResource("RectangleShape2D_58bf2")

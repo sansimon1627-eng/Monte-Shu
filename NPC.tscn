@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://codhlw5eyu2x1"]
+
+[ext_resource type="Script" uid="uid://b08t3v2r4ftnt" path="res://npc.gd" id="1_ll5ud"]
+[ext_resource type="Texture2D" uid="uid://ddxwywsxoqh6m" path="res://Hojitas/Yio.png" id="2_u1jv5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_58bf2"]
+size = Vector2(64, 82)
+
+[node name="Npc" type="Area2D" unique_id=411549658]
+script = ExtResource("1_ll5ud")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1290927055]
+texture_filter = 1
+position = Vector2(99.000015, 52.000004)
+scale = Vector2(0.11, 0.11)
+texture = ExtResource("2_u1jv5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=851129205]
+position = Vector2(100, 54)
+shape = SubResource("RectangleShape2D_58bf2")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=940956903]
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=919375120]
+offset_left = 123.0
+offset_top = 8.0
+offset_right = 256.0
+offset_bottom = 55.0
+
+[node name="Nombre" type="Label" parent="CanvasLayer/Panel" unique_id=1986283123]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 3.0
+offset_right = 58.0
+offset_bottom = 26.0
+
+[node name="Mensaje" type="Label" parent="CanvasLayer/Panel" unique_id=1383002830]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 28.0
+offset_right = 278.0
+offset_bottom = 77.0
+theme_type_variation = &"TooltipLabel"

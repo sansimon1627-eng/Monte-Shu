@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://d10cjvson6u26"]
+
+[ext_resource type="Script" uid="uid://btc285k33vwrw" path="res://rebote.gd" id="1_1fvcs"]
+[ext_resource type="Texture2D" uid="uid://c4a741amp7ohk" path="res://suelos/Slime.png" id="2_qhs1y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8g6vh"]
+size = Vector2(16, 21)
+
+[node name="Rebote" type="Area2D" unique_id=1768681436]
+script = ExtResource("1_1fvcs")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1656018218]
+position = Vector2(3, 2)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("2_qhs1y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1341328683]
+position = Vector2(3, 2)
+scale = Vector2(2.5, 2.5)
+shape = SubResource("RectangleShape2D_8g6vh")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
