@@ -1,13 +1,10 @@
-# Monte Shu
-
+Monte Shu
 Monte Shu is a 2D precision platformer made with Godot and GDScript. Climb a mountain by jumping, grabbing walls, dashing through the air and using the environment to overcome obstacles.
 
-## Play
-
+Play
 Browser demo: [https://simon16af.itch.io/monteshu]
 
-## Controls
-
+Controls
 | Key | Action |
 | --- | --- |
 | A / D | Move left / right |
