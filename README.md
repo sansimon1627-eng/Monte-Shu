@@ -24,3 +24,5 @@ Alejandro - Coding the areas and fixing bugs.
 
 AI usage:
 We used artificial intelligence when we encountered errors that we couldn't solve on our own, and also when we wanted to implement something but didn't have enough knowledge to add it to the game. We also used AI to translate some of our texts from Spanish into English, including this README, which we originally wrote ourselves in Spanish.
+<img width="1126" height="635" alt="image" src="https://github.com/user-attachments/assets/f2106c82-3216-489f-8c15-ee1ef55d04db" />
+
