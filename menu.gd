@@ -2,7 +2,7 @@
 extends Control
 
 @onready var fondo: TextureRect = $Fondo
-
+@onready var player = $ThatlofishowPixelEscapePixelDreams313353
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

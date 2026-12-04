@@ -2,19 +2,20 @@
 
 [ext_resource type="Texture2D" uid="uid://55tribuqcemx" path="res://fondos salas/Escena 04.png" id="1_tipex"]
 [ext_resource type="Texture2D" uid="uid://ctexvvv5neri0" path="res://suelos/Nvl3.png" id="2_14dec"]
-[ext_resource type="Texture2D" uid="uid://nitjn5p72b1r" path="res://Hojitas/hojitaverde.png" id="2_tipex"]
+[ext_resource type="PackedScene" uid="uid://dqm4jd55i5k43" path="res://Pinchoslargos.tscn" id="2_h3fq3"]
 [ext_resource type="PackedScene" uid="uid://j1pj2rgbjnm3" path="res://player.tscn" id="2_u0g13"]
-[ext_resource type="Texture2D" uid="uid://dvli6tgmg47br" path="res://Hojitas/hojitamarillo.png" id="3_14dec"]
 [ext_resource type="PackedScene" uid="uid://dyltredaoll5g" path="res://enemigo.tscn" id="3_22nc4"]
-[ext_resource type="Texture2D" uid="uid://b53a45somsqhl" path="res://Hojitas/hojitaroja.png" id="4_22nc4"]
+[ext_resource type="Texture2D" uid="uid://tl0oimky8erl" path="res://Hojitas/hojita1.png" id="4_h3fq3"]
 [ext_resource type="PackedScene" uid="uid://d10cjvson6u26" path="res://rebote.tscn" id="4_iscby"]
+[ext_resource type="Texture2D" uid="uid://drkdh727wk0f" path="res://Hojitas/hojita2.png" id="5_2bjlk"]
 [ext_resource type="PackedScene" uid="uid://b7edb5gvueecl" path="res://plataforma_movil.tscn" id="5_iscby"]
 [ext_resource type="PackedScene" uid="uid://bqynk0j0q0vya" path="res://dash_crystal.tscn" id="6_0go2k"]
+[ext_resource type="Texture2D" uid="uid://ca4t86y5gjxy2" path="res://Hojitas/hojita3.png" id="6_urlvd"]
 [ext_resource type="Script" uid="uid://x061nkc0ojch" path="res://exit4.gd" id="7_tipex"]
 [ext_resource type="PackedScene" uid="uid://codhlw5eyu2x1" path="res://NPC.tscn" id="10_hq0xt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5gtrl"]
-size = Vector2(17.113045, 302.08337)
+size = Vector2(5.0086956, 247.08333)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_58bf2"]
 size = Vector2(55.513054, 22.48053)
@@ -34,11 +35,17 @@ size = Vector2(12.921722, 83.74996)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3a6tb"]
 size = Vector2(111.0087, 26.666672)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hq0xt"]
+size = Vector2(477.91312, 2.499949)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wd0c0"]
+size = Vector2(9.165222, 114.58333)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ghg7"]
+size = Vector2(2.9218292, 252.91664)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r1g2j"]
 size = Vector2(12.930466, 115.00001)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fj1k8"]
-size = Vector2(324.29565, 4.999939)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q2pr8"]
 size = Vector2(33, 60)
@@ -51,6 +58,9 @@ position = Vector2(574.5, 322)
 scale = Vector2(2.3770833, 2.3777778)
 texture = ExtResource("1_tipex")
 
+[node name="Area2D" parent="." unique_id=1440953877 instance=ExtResource("2_h3fq3")]
+position = Vector2(560, 373)
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2035417477]
 position = Vector2(576, 325)
 scale = Vector2(2.3958333, 2.4)
@@ -59,7 +69,7 @@ texture = ExtResource("2_14dec")
 [node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=1573488333]
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=303603655]
-position = Vector2(-244.38263, 1.4583588)
+position = Vector2(-238.33044, -10.208328)
 shape = SubResource("RectangleShape2D_5gtrl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1429619790]
@@ -86,15 +96,83 @@ shape = SubResource("RectangleShape2D_857sy")
 position = Vector2(184.91304, 123.75)
 shape = SubResource("RectangleShape2D_3a6tb")
 
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=735073793]
+position = Vector2(-0.20872498, -134.58334)
+shape = SubResource("RectangleShape2D_hq0xt")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1126386713]
+position = Vector2(167.8, -76.04166)
+shape = SubResource("RectangleShape2D_wd0c0")
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1187726830]
+position = Vector2(238.53914, -9.791649)
+shape = SubResource("RectangleShape2D_1ghg7")
+
 [node name="Area2D" type="Area2D" parent="Sprite2D" unique_id=195743817]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D" unique_id=2115568626]
 position = Vector2(157.56963, -75.83333)
 shape = SubResource("RectangleShape2D_r1g2j")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Sprite2D/Area2D" unique_id=1412110793]
-position = Vector2(-30.252151, 132.50006)
-shape = SubResource("RectangleShape2D_fj1k8")
+[node name="Hojitas4" type="CPUParticles2D" parent="." unique_id=393747858]
+texture_filter = 1
+position = Vector2(254.88098, 14.677383)
+scale = Vector2(2.3958333, 2.4)
+amount = 25
+texture = ExtResource("4_h3fq3")
+lifetime = 18.0
+preprocess = 18.0
+emission_shape = 3
+emission_rect_extents = Vector2(600, 10)
+spread = 25.0
+gravity = Vector2(0, 4)
+initial_velocity_min = 20.0
+initial_velocity_max = 45.0
+angular_velocity_min = -60.0
+angular_velocity_max = 60.0
+angle_max = 360.0
+scale_amount_min = 0.02
+scale_amount_max = 0.03
+
+[node name="Hojitas5" type="CPUParticles2D" parent="." unique_id=1271699849]
+texture_filter = 1
+position = Vector2(254.88098, 14.677383)
+scale = Vector2(2.3958333, 2.4)
+amount = 25
+texture = ExtResource("5_2bjlk")
+lifetime = 18.0
+preprocess = 18.0
+emission_shape = 3
+emission_rect_extents = Vector2(600, 10)
+spread = 25.0
+gravity = Vector2(0, 4)
+initial_velocity_min = 20.0
+initial_velocity_max = 45.0
+angular_velocity_min = -60.0
+angular_velocity_max = 60.0
+angle_max = 360.0
+scale_amount_min = 0.03
+scale_amount_max = 0.03
+
+[node name="Hojitas6" type="CPUParticles2D" parent="." unique_id=325845776]
+texture_filter = 1
+position = Vector2(254.88098, 14.677383)
+scale = Vector2(2.3958333, 2.4)
+amount = 25
+texture = ExtResource("6_urlvd")
+lifetime = 18.0
+preprocess = 18.0
+emission_shape = 3
+emission_rect_extents = Vector2(600, 10)
+spread = 25.0
+gravity = Vector2(0, 4)
+initial_velocity_min = 20.0
+initial_velocity_max = 45.0
+angular_velocity_min = -60.0
+angular_velocity_max = 60.0
+angle_max = 360.0
+scale_amount_min = 0.03
+scale_amount_max = 0.03
 
 [node name="Enemigo" parent="." unique_id=1116881916 instance=ExtResource("3_22nc4")]
 position = Vector2(857, 586)
@@ -120,65 +198,8 @@ recorrido = Vector2(173, 119)
 [node name="DashCrystal" parent="." unique_id=1148908727 instance=ExtResource("6_0go2k")]
 position = Vector2(483, 75)
 
-[node name="Hojitas" type="CPUParticles2D" parent="." unique_id=673563306]
-texture_filter = 1
-position = Vector2(238.99994, 20)
-scale = Vector2(2.398, 2.398)
-amount = 30
-texture = ExtResource("2_tipex")
-lifetime = 18.0
-preprocess = 18.0
-emission_shape = 3
-emission_rect_extents = Vector2(600, 10)
-spread = 25.0
-gravity = Vector2(0, 4)
-initial_velocity_min = 20.0
-initial_velocity_max = 45.0
-angular_velocity_min = -60.0
-angular_velocity_max = 60.0
-angle_max = 360.0
-scale_amount_min = 0.02
-scale_amount_max = 0.03
-
-[node name="Hojitas2" type="CPUParticles2D" parent="." unique_id=647077559]
-texture_filter = 1
-position = Vector2(229, 28)
-scale = Vector2(2.398, 2.398)
-amount = 30
-texture = ExtResource("3_14dec")
-lifetime = 18.0
-preprocess = 18.0
-emission_shape = 3
-emission_rect_extents = Vector2(600, 10)
-spread = 25.0
-gravity = Vector2(0, 4)
-initial_velocity_min = 20.0
-initial_velocity_max = 45.0
-angular_velocity_min = -60.0
-angular_velocity_max = 60.0
-angle_max = 360.0
-scale_amount_min = 0.03
-scale_amount_max = 0.03
-
-[node name="Hojitas3" type="CPUParticles2D" parent="." unique_id=1577890541]
-texture_filter = 1
-position = Vector2(234, 24.99997)
-scale = Vector2(2.398, 2.398)
-amount = 30
-texture = ExtResource("4_22nc4")
-lifetime = 18.0
-preprocess = 18.0
-emission_shape = 3
-emission_rect_extents = Vector2(600, 10)
-spread = 25.0
-gravity = Vector2(0, 4)
-initial_velocity_min = 20.0
-initial_velocity_max = 45.0
-angular_velocity_min = -60.0
-angular_velocity_max = 60.0
-angle_max = 360.0
-scale_amount_min = 0.03
-scale_amount_max = 0.03
+[node name="DashCrystal2" parent="." unique_id=105760100 instance=ExtResource("6_0go2k")]
+position = Vector2(1034, 303)
 
 [node name="Npc" parent="." unique_id=411549658 instance=ExtResource("10_hq0xt")]
 position = Vector2(237, 314)

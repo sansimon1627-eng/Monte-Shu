@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Transition="*uid://00dtyubeww6k"
+MusicManager="*uid://br41uy1r2tbyc"
 
 [display]
 

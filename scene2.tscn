@@ -1,18 +1,19 @@
 [gd_scene format=3 uid="uid://ce5ulyt8j3244"]
 
 [ext_resource type="Texture2D" uid="uid://5xxmj1gx26n1" path="res://fondos salas/Escena 02.png" id="1_2ukta"]
-[ext_resource type="Texture2D" uid="uid://nitjn5p72b1r" path="res://Hojitas/hojitaverde.png" id="2_2ukta"]
 [ext_resource type="PackedScene" uid="uid://j1pj2rgbjnm3" path="res://player.tscn" id="2_3hvph"]
-[ext_resource type="Texture2D" uid="uid://dvli6tgmg47br" path="res://Hojitas/hojitamarillo.png" id="3_72l6d"]
-[ext_resource type="Texture2D" uid="uid://b53a45somsqhl" path="res://Hojitas/hojitaroja.png" id="4_112sm"]
-[ext_resource type="Texture2D" uid="uid://bir2x1rtpqeuv" path="res://suelos/Nvl1.png" id="5_112sm"]
+[ext_resource type="PackedScene" uid="uid://dqm4jd55i5k43" path="res://Pinchoslargos.tscn" id="2_n4bvh"]
+[ext_resource type="Texture2D" uid="uid://tl0oimky8erl" path="res://Hojitas/hojita1.png" id="4_n4bvh"]
+[ext_resource type="Texture2D" uid="uid://drkdh727wk0f" path="res://Hojitas/hojita2.png" id="5_33owt"]
+[ext_resource type="Texture2D" uid="uid://dwchiyg28yvm7" path="res://suelos/Nvl1.png" id="5_112sm"]
+[ext_resource type="Texture2D" uid="uid://ca4t86y5gjxy2" path="res://Hojitas/hojita3.png" id="6_kup1q"]
 [ext_resource type="PackedScene" uid="uid://b7edb5gvueecl" path="res://plataforma_movil.tscn" id="6_vuhtq"]
 [ext_resource type="Script" uid="uid://kqdb7g03powc" path="res://exit_2.gd" id="7_2ukta"]
 [ext_resource type="PackedScene" uid="uid://cp6b3xm5e42tk" path="res://spike.tscn" id="7_112sm"]
 [ext_resource type="PackedScene" uid="uid://codhlw5eyu2x1" path="res://NPC.tscn" id="10_vuhtq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2x1aa"]
-size = Vector2(17, 664)
+size = Vector2(10, 650)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_58bf2"]
 size = Vector2(133, 56)
@@ -21,16 +22,22 @@ size = Vector2(133, 56)
 size = Vector2(119, 77)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_84cg0"]
-size = Vector2(81, 237)
+size = Vector2(85, 238)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_537xw"]
-size = Vector2(79, 206)
+size = Vector2(79, 204)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_857sy"]
-size = Vector2(137, 62)
+size = Vector2(137, 61)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r1g2j"]
+size = Vector2(1150, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3a6tb"]
+size = Vector2(5, 619)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hdiod"]
-size = Vector2(45, 55)
+size = Vector2(39.5, 55)
 
 [node name="Node2D" type="Node2D" unique_id=730227051]
 
@@ -39,6 +46,12 @@ modulate = Color(0.67072415, 0.67072415, 0.67072415, 1)
 position = Vector2(578.50006, 322.99997)
 scale = Vector2(2.3812501, 2.3481479)
 texture = ExtResource("1_2ukta")
+
+[node name="Area2D" parent="." unique_id=1440953877 instance=ExtResource("2_n4bvh")]
+position = Vector2(616, 370)
+
+[node name="Area2D" parent="Area2D" unique_id=869071168 instance=ExtResource("2_n4bvh")]
+position = Vector2(378.58954, 0.34701538)
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1295366922]
 position = Vector2(573, 322.5)
@@ -49,8 +62,8 @@ texture = ExtResource("5_112sm")
 texture_filter = 1
 position = Vector2(319, 17.00003)
 scale = Vector2(2.398, 2.398)
-amount = 30
-texture = ExtResource("2_2ukta")
+amount = 25
+texture = ExtResource("4_n4bvh")
 lifetime = 18.0
 preprocess = 18.0
 emission_shape = 3
@@ -69,8 +82,8 @@ scale_amount_max = 0.03
 texture_filter = 1
 position = Vector2(309.00006, 25.00003)
 scale = Vector2(2.398, 2.398)
-amount = 30
-texture = ExtResource("3_72l6d")
+amount = 25
+texture = ExtResource("5_33owt")
 lifetime = 18.0
 preprocess = 18.0
 emission_shape = 3
@@ -89,8 +102,8 @@ scale_amount_max = 0.03
 texture_filter = 1
 position = Vector2(314.00006, 22)
 scale = Vector2(2.398, 2.398)
-amount = 30
-texture = ExtResource("4_112sm")
+amount = 25
+texture = ExtResource("6_kup1q")
 lifetime = 18.0
 preprocess = 18.0
 emission_shape = 3
@@ -116,7 +129,7 @@ position = Vector2(267, 552)
 modulate = Color(0, 1, 1, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1077108969]
-position = Vector2(-1.5, 322)
+position = Vector2(2, 329)
 shape = SubResource("RectangleShape2D_2x1aa")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1084218296]
@@ -128,22 +141,30 @@ position = Vector2(268.5, 606.5)
 shape = SubResource("RectangleShape2D_8g6vh")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=2057751679]
-position = Vector2(412.5, 528.5)
+position = Vector2(412.5, 528)
 shape = SubResource("RectangleShape2D_84cg0")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=1838606535]
-position = Vector2(639.5, 292)
+position = Vector2(639.5, 291)
 shape = SubResource("RectangleShape2D_537xw")
 
 [node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D" unique_id=419263713]
-position = Vector2(1079.5, 139)
+position = Vector2(1079.5, 138.5)
 shape = SubResource("RectangleShape2D_857sy")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D" unique_id=611259679]
+position = Vector2(580, 4)
+shape = SubResource("RectangleShape2D_r1g2j")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="StaticBody2D" unique_id=330393085]
+position = Vector2(1150.5, 317.5)
+shape = SubResource("RectangleShape2D_3a6tb")
 
 [node name="exit2" type="Area2D" parent="." unique_id=1828584998]
 script = ExtResource("7_2ukta")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="exit2" unique_id=770890157]
-position = Vector2(1120, 77)
+position = Vector2(1122.75, 77)
 shape = SubResource("RectangleShape2D_hdiod")
 
 [node name="Npc" parent="." unique_id=411549658 instance=ExtResource("10_vuhtq")]

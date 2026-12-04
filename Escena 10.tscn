@@ -1,14 +1,20 @@
 [gd_scene format=3 uid="uid://heppeiw3vyoc"]
 
 [ext_resource type="Texture2D" uid="uid://do8nl3vqgur8u" path="res://fondos salas/Escena 10.png" id="1_ml817"]
+[ext_resource type="Texture2D" uid="uid://veowq3semmfb" path="res://suelos/Nvl9.png" id="2_k8i68"]
+[ext_resource type="Texture2D" uid="uid://b54rfuf585grx" path="res://suelos/pixil-frame-0.png" id="2_ml817"]
+[ext_resource type="PackedScene" uid="uid://b7edb5gvueecl" path="res://plataforma_movil.tscn" id="2_wj0oq"]
 [ext_resource type="PackedScene" uid="uid://j1pj2rgbjnm3" path="res://player.tscn" id="3_55d4q"]
-[ext_resource type="Script" uid="uid://cu1glg46nesw8" path="res://exit67.gd" id="5_wj0oq"]
+[ext_resource type="Script" uid="uid://bqrf167nmm6go" path="res://boss_controller.gd" id="4_k8i68"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hdiod"]
-size = Vector2(17.916668, 247.13406)
+size = Vector2(8.333334, 270.42377)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2x1aa"]
-size = Vector2(18.5, 667)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_58bf2"]
+size = Vector2(482.08337, 14.576263)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8g6vh"]
+size = Vector2(12.109779, 261.2635)
 
 [node name="Node2D" type="Node2D" unique_id=1672969105]
 
@@ -17,23 +23,55 @@ position = Vector2(579.5, 325.50003)
 scale = Vector2(2.3937497, 2.4037037)
 texture = ExtResource("1_ml817")
 
+[node name="AnimatableBody2D" parent="." unique_id=1432366293 instance=ExtResource("2_wj0oq")]
+position = Vector2(559.16565, 597.40454)
+scale = Vector2(1.5, 1.5)
+recorrido = Vector2(0, 0)
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1480303377]
+position = Vector2(553, 313)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_ml817")
+
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1961265719]
-modulate = Color(0, 1, 1, 1)
 position = Vector2(579, 325.49997)
 scale = Vector2(2.3999999, 2.4037035)
+texture = ExtResource("2_k8i68")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D2" unique_id=595823537]
 
 [node name="CollisionShape2D6" type="CollisionShape2D" parent="Sprite2D2/StaticBody2D" unique_id=1546550974]
-position = Vector2(-251.66667, 11.024672)
+position = Vector2(-242.50002, -0.6201782)
 shape = SubResource("RectangleShape2D_hdiod")
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D2/StaticBody2D" unique_id=1153710543]
+position = Vector2(-1.0416718, 129.79202)
+shape = SubResource("RectangleShape2D_58bf2")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Sprite2D2/StaticBody2D" unique_id=1718939239]
+position = Vector2(241.47157, -3.1201477)
+shape = SubResource("RectangleShape2D_8g6vh")
+
+[node name="Boss Controller" type="Node2D" parent="." unique_id=1725529960 node_paths=PackedStringArray("player", "spawn_left", "spawn_right", "spawn_top")]
+script = ExtResource("4_k8i68")
+player = NodePath("../Player")
+spawn_left = NodePath("Spawn left")
+spawn_right = NodePath("Spawn right")
+spawn_top = NodePath("Spawn top")
+menu_scene_path = "uid://c8cav6gv0owa"
+boss_duration = 35.0
+phase_1_interval = 0.5
+phase_2_interval = 0.6
+phase_3_interval = 0.7
+
+[node name="Spawn left" type="Marker2D" parent="Boss Controller" unique_id=583987408]
+position = Vector2(229.22943, 155.30226)
+
+[node name="Spawn right" type="Marker2D" parent="Boss Controller" unique_id=1093201060]
+position = Vector2(890.0217, 178.33257)
+
+[node name="Spawn top" type="Marker2D" parent="Boss Controller" unique_id=1069371739]
+position = Vector2(560.5114, 302.34186)
+
 [node name="Player" parent="." unique_id=1084728321 instance=ExtResource("3_55d4q")]
-position = Vector2(48, 536)
-
-[node name="Area2D" type="Area2D" parent="." unique_id=1991032700]
-script = ExtResource("5_wj0oq")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=600128674]
-position = Vector2(1154.25, 328.5)
-shape = SubResource("RectangleShape2D_2x1aa")
+position = Vector2(43, 579)

@@ -1,14 +1,26 @@
 [gd_scene format=3 uid="uid://cu2l34et34kmc"]
 
 [ext_resource type="Texture2D" uid="uid://c4v06xgstw7ou" path="res://fondos salas/Escena 09.png" id="1_1xd1r"]
+[ext_resource type="Texture2D" uid="uid://cgqfyknouxj" path="res://suelos/Nvl8.png" id="2_ed77p"]
 [ext_resource type="PackedScene" uid="uid://j1pj2rgbjnm3" path="res://player.tscn" id="3_4pxra"]
 [ext_resource type="Script" uid="uid://b6tl8sxv4mdrm" path="res://exit12.gd" id="5_1xd1r"]
+[ext_resource type="PackedScene" uid="uid://d10cjvson6u26" path="res://rebote.tscn" id="5_6fica"]
+[ext_resource type="PackedScene" uid="uid://bqynk0j0q0vya" path="res://dash_crystal.tscn" id="6_fb8ii"]
+[ext_resource type="Texture2D" uid="uid://tl0oimky8erl" path="res://Hojitas/hojita1.png" id="7_7ld0p"]
+[ext_resource type="Texture2D" uid="uid://drkdh727wk0f" path="res://Hojitas/hojita2.png" id="8_637hk"]
+[ext_resource type="Texture2D" uid="uid://ca4t86y5gjxy2" path="res://Hojitas/hojita3.png" id="9_8vtdy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hdiod"]
 size = Vector2(13.321743, 269.82147)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_58bf2"]
+size = Vector2(40.80659, 16.770203)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8g6vh"]
+size = Vector2(34.14569, 11.257786)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2x1aa"]
-size = Vector2(21.5, 559)
+size = Vector2(40.375, 63.53125)
 
 [node name="Node2D" type="Node2D" unique_id=2099633730]
 
@@ -18,9 +30,9 @@ scale = Vector2(2.3958333, 2.3888888)
 texture = ExtResource("1_1xd1r")
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1091676375]
-modulate = Color(1, 0, 1, 1)
 position = Vector2(576.5, 324)
 scale = Vector2(2.4020834, 2.3851852)
+texture = ExtResource("2_ed77p")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D2" unique_id=1368418882]
 
@@ -28,12 +40,110 @@ scale = Vector2(2.4020834, 2.3851852)
 position = Vector2(-246.24454, -1.1684875)
 shape = SubResource("RectangleShape2D_hdiod")
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D2/StaticBody2D" unique_id=1960064140]
+position = Vector2(-219.18904, -45.698776)
+shape = SubResource("RectangleShape2D_58bf2")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Sprite2D2/StaticBody2D" unique_id=1887504651]
+position = Vector2(222.92717, -98.284195)
+shape = SubResource("RectangleShape2D_8g6vh")
+
 [node name="Player" parent="." unique_id=1084728321 instance=ExtResource("3_4pxra")]
-position = Vector2(59, 188)
+position = Vector2(28, 156)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=616996091]
 script = ExtResource("5_1xd1r")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=860866467]
-position = Vector2(1145.25, 280.5)
+position = Vector2(1130.8125, 43.765625)
 shape = SubResource("RectangleShape2D_2x1aa")
+
+[node name="Rebote" parent="." unique_id=1768681436 instance=ExtResource("5_6fica")]
+position = Vector2(180.38362, 535.2818)
+rotation = 1.5707964
+
+[node name="DashCrystal" parent="." unique_id=1148908727 instance=ExtResource("6_fb8ii")]
+position = Vector2(334.33234, 375.487)
+
+[node name="DashCrystal2" parent="." unique_id=624440870 instance=ExtResource("6_fb8ii")]
+position = Vector2(482.43488, 373.53827)
+
+[node name="DashCrystal3" parent="." unique_id=1981122380 instance=ExtResource("6_fb8ii")]
+position = Vector2(600.8439, 372.95258)
+
+[node name="DashCrystal4" parent="." unique_id=1314860756 instance=ExtResource("6_fb8ii")]
+position = Vector2(726.7565, 384.66537)
+
+[node name="Rebote2" parent="." unique_id=1674791528 instance=ExtResource("5_6fica")]
+position = Vector2(867.3102, 526.6831)
+rotation = 1.5707964
+
+[node name="DashCrystal5" parent="." unique_id=344251678 instance=ExtResource("6_fb8ii")]
+position = Vector2(953.692, 399.3064)
+
+[node name="DashCrystal6" parent="." unique_id=212481152 instance=ExtResource("6_fb8ii")]
+position = Vector2(990.29456, 323.1732)
+
+[node name="Rebote3" parent="." unique_id=1792262302 instance=ExtResource("5_6fica")]
+position = Vector2(1050.3226, 236.79128)
+rotation = 1.5707964
+
+[node name="DashCrystal7" parent="." unique_id=1589300644 instance=ExtResource("6_fb8ii")]
+position = Vector2(1032.9846, 73.79641)
+
+[node name="Hojitas" type="CPUParticles2D" parent="." unique_id=1166112280]
+texture_filter = 1
+position = Vector2(106.331696, 24.29823)
+amount = 25
+texture = ExtResource("7_7ld0p")
+lifetime = 18.0
+preprocess = 18.0
+emission_shape = 3
+emission_rect_extents = Vector2(600, 10)
+spread = 25.0
+gravity = Vector2(0, 4)
+initial_velocity_min = 20.0
+initial_velocity_max = 45.0
+angular_velocity_min = -60.0
+angular_velocity_max = 60.0
+angle_max = 360.0
+scale_amount_min = 0.02
+scale_amount_max = 0.03
+
+[node name="Hojitas2" type="CPUParticles2D" parent="." unique_id=1350159792]
+texture_filter = 1
+position = Vector2(106.331696, 24.29823)
+amount = 25
+texture = ExtResource("8_637hk")
+lifetime = 18.0
+preprocess = 18.0
+emission_shape = 3
+emission_rect_extents = Vector2(600, 10)
+spread = 25.0
+gravity = Vector2(0, 4)
+initial_velocity_min = 20.0
+initial_velocity_max = 45.0
+angular_velocity_min = -60.0
+angular_velocity_max = 60.0
+angle_max = 360.0
+scale_amount_min = 0.03
+scale_amount_max = 0.03
+
+[node name="Hojitas3" type="CPUParticles2D" parent="." unique_id=945632652]
+texture_filter = 1
+position = Vector2(106.331696, 24.29823)
+amount = 25
+texture = ExtResource("9_8vtdy")
+lifetime = 18.0
+preprocess = 18.0
+emission_shape = 3
+emission_rect_extents = Vector2(600, 10)
+spread = 25.0
+gravity = Vector2(0, 4)
+initial_velocity_min = 20.0
+initial_velocity_max = 45.0
+angular_velocity_min = -60.0
+angular_velocity_max = 60.0
+angle_max = 360.0
+scale_amount_min = 0.03
+scale_amount_max = 0.03

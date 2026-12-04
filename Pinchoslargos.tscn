@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dqm4jd55i5k43"]
+
+[ext_resource type="Texture2D" uid="uid://doevmnbci7dmh" path="res://suelos/Pinchoslargos.png" id="1_e3rcj"]
+[ext_resource type="Script" uid="uid://h4yt1vdwoqbb" path="res://pinchoslargos.gd" id="1_entyb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_58bf2"]
+size = Vector2(480, 12)
+
+[node name="Area2D" type="Area2D" unique_id=1440953877]
+script = ExtResource("1_entyb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1237207946]
+scale = Vector2(2, 2)
+texture = ExtResource("1_e3rcj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2074263551]
+position = Vector2(0, 258)
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_58bf2")

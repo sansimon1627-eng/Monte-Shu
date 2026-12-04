@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bt1gldvbn6rn8"]
+
+[ext_resource type="Texture2D" uid="uid://doevmnbci7dmh" path="res://suelos/Pinchoslargos.png" id="1_gf172"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_58bf2"]
+size = Vector2(480, 12)
+
+[node name="Area2D" type="Area2D" unique_id=1440953877]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1237207946]
+texture = ExtResource("1_gf172")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2074263551]
+position = Vector2(0, 129)
+shape = SubResource("RectangleShape2D_58bf2")

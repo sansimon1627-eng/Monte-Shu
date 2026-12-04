@@ -22,7 +22,9 @@ func _draw() -> void:
 	else:
 		# faint outline while it is on cooldown
 		pts.append(pts[0])
-		draw_polyline(pts, Color(0.3, 1.0, 0.4, 0.25), 1.0)
+		draw_colored_polygon(pts, Color(0.075, 0.100, 0.175))
+		pts.append(pts[0])
+		draw_polyline(pts, Color(0.200, 0.250, 0.212), 1.0)
 
 
 func _on_body_entered(body: Node2D) -> void:
